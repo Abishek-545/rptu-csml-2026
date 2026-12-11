@@ -1,92 +1,96 @@
-# Task 1 – CHIRPS monthly rainfall per Admin-2 unit (Cameroon)
+# Forecasting with open data (rainfall)
 
-Turns CHIRPS v3.0 monthly rainfall grids into a CSV with one row per admin unit per month.
+Monthly CHIRPS rainfall for Cameroon's 58 departments (1981-01 to 2026-10), cleaned, turned into forecasting features and joined to the FEWS NET food-security phase (IPC) that the project forecasts. The code is modular: another country needs only a different ISO3 code.
+
+**Start here:**
+- [`reports/project_summary.pdf`](reports/project_summary.pdf): 3-page overview of everything done.
+- [`reports/data_reference.pdf`](reports/data_reference.pdf): every column with an example value, how each derived column is calculated, and what every file is.
+- [`reports/eda_and_features_explained.pdf`](reports/eda_and_features_explained.pdf): every plot and feature explained.
+- **Final modelling table:** [`data/processed/cmr_adm2_rainfall_features_ipc.csv`](data/processed/cmr_adm2_rainfall_features_ipc.csv).
+
+## Main CSV files (all in `data/`)
+| File | Rows | Use it for |
+|---|---|---|
+| [`data/processed/cmr_adm2_rainfall_features_ipc.csv`](data/processed/cmr_adm2_rainfall_features_ipc.csv) | 31,900 | **Main file for modelling**: department × month with rainfall features and IPC phases |
+| [`data/processed/cmr_adm2_chirps_monthly_1981-01_2026-10_clean.csv`](data/processed/cmr_adm2_chirps_monthly_1981-01_2026-10_clean.csv) | 31,900 | **Main clean rainfall data**: monthly rainfall per department, with quality flags |
+| [`data/processed/cmr_adm2_rainfall_features.csv`](data/processed/cmr_adm2_rainfall_features.csv) | 31,900 | Rainfall features only, without IPC |
+| [`data/processed/cmr_adm2_ipc.csv`](data/processed/cmr_adm2_ipc.csv) | 870 | IPC phase per department per round |
+| [`data/preprocessed/cmr_adm2_chirps_monthly_1981-01_2026-10.csv`](data/preprocessed/cmr_adm2_chirps_monthly_1981-01_2026-10.csv) | 31,900 | Rainfall straight from the satellite maps, before cleaning |
+
+Raw inputs (satellite maps, borders, HFID, Group 2's IPC files) are in `data/raw/`. Every file is described in [`reports/data_reference.pdf`](reports/data_reference.pdf).
+
+## Scope and geography
+Everything is **Cameroon only** (ISO3 `CMR`).
+
+| Level | Count | Role |
+|---|---|---|
+| Admin 1 (regions) | 10 | Each contains several departments; used for plots and regional analysis (`adm1_name`) |
+| **Admin 2 (departments)** | **58** | **Main level**: all rainfall data, features and the modelling table (`adm2_id`, `adm2_name`) |
+| FEWS NET zones | 96 | Livelihood-zone areas inside the departments (1–4 each). FEWS NET reports the IPC phase per zone; we combine zones back up to Admin 2 |
+
+Group 2's IPC data covers 10 countries. `make_ipc.py` keeps only Cameroon's rows (code `CM`).
+
+## Pipeline at a glance
+| Step | Command | Output |
+|---|---|---|
+| 1. Download + extract rainfall per department | `python run_pipeline.py --iso3 CMR --level ADM2 --start 1981-01 --end 2026-10` | `data/preprocessed/cmr_adm2_chirps_monthly_1981-01_2026-10.csv` |
+| 2. Clean | `python clean_data.py data/preprocessed/cmr_adm2_chirps_monthly_1981-01_2026-10.csv` | `data/processed/..._clean.csv`, `_clean_wide.csv`, `_quality_report.json` |
+| 3. Match names to HFID | `python make_crosswalk.py --iso3 CMR` | `data/processed/cmr_adm2_crosswalk_hfid.csv` |
+| 4. Build features | `python make_features.py` | `data/processed/cmr_adm2_rainfall_features.csv` |
+| 5. Add IPC phases | `python make_ipc.py --iso3 CMR` | `data/processed/cmr_adm2_rainfall_features_ipc.csv` and 3 IPC tables |
+| 6. Record sources | `python make_manifest.py` | `data/raw/MANIFEST.json` |
+| Check | `pytest -q` | 17 tests (data checks, a no-leakage test, IPC mapping) |
+
+All data, raw inputs included, is already in this folder, so you can start straight from the notebooks or the CSVs. Step 1 re-downloads only missing months.
 
 ## Setup
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install pytest ipykernel   # for tests and notebooks
 ```
 
-## Data folders
-| Folder | Contains | Rule |
-|---|---|---|
-| `data/raw/` | Downloaded inputs: CHIRPS files (`chirps/CMR/`), boundaries (`boundaries/`), HFID (`hfid/`), `MANIFEST.json` | Never edited by hand or by any later step. Not committed to Git |
-| `data/preprocessed/` | Rainfall extracted per department per month, before cleaning | Written only by `run_pipeline.py`; read-only input to cleaning |
-| `data/processed/` | Cleaned tables, wide table, quality report, HFID crosswalk | Final outputs for analysis and modelling |
-
-Each step reads from the folder before it and writes to the next, so raw data is never overwritten.
-
-## Run
-```bash
-python run_pipeline.py --iso3 CMR --level ADM2 --start 1981-01 --end 2026-10
+## Project layout
 ```
-Output: `data/preprocessed/cmr_adm2_chirps_monthly_1981-01_2026-10.csv` (extracted, not yet cleaned)
-
-For another country, change `--iso3` (e.g. `NGA`, `KEN`). Outside Africa, add `--region global`.
-
-## Output columns
-| column | meaning |
-|---|---|
-| iso3 | country code |
-| adm1_name | region (parent unit) |
-| adm2_id, adm2_name | department (geoBoundaries ID and name) |
-| date, year, month | month of the observation (`YYYY-MM`) |
-| rainfall_mm | mean total rainfall that month over the unit's area (mm) |
-
-## Method
-1. **Boundaries:** geoBoundaries gbOpen (CC BY 4.0). Cameroon ADM2 has 60 features; Sanaga-Maritime and Ndian are each split into two pieces, so they are merged into **58 departments**. Each department is assigned to the region it overlaps most.
-2. **Rainfall:** CHIRPS v3.0 monthly Africa GeoTIFFs (0.05° ≈ 5.5 km, mm/month) from
-   `https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/`. Each file is cropped to the country's bounding box and only the crop is kept.
-3. **Aggregation:** zonal mean of all pixels whose centre lies in a department. Departments too small to contain a pixel centre use every pixel they touch instead.
-
-## Notes
-- Ocean pixels are `-9999`, but the files don't declare this, so the code sets it explicitly. Without this, coastal departments get negative averages.
-- The CHC server rate-limits downloads (HTTP 429). The downloader retries with backoff and uses 2 parallel downloads by default.
-- Downloads are cached in `data/raw/`, so a re-run (or an interrupted run) only fetches missing months.
-- The most recent months of CHIRPS can be revised. Re-download them before final modelling.
-
-## Cleaning (`clean_data.py`)
-```bash
-python clean_data.py data/preprocessed/cmr_adm2_chirps_monthly_1981-01_2026-10.csv
+data/
+  raw/            downloaded inputs, never edited (CHIRPS, boundaries, HFID, Group 2 IPC, MANIFEST.json)
+  preprocessed/   rainfall per department x month, before cleaning
+  processed/      clean tables, features, IPC tables, final modelling table
+rainfall/         reusable code: chirps, boundaries, zonal, clean, crosswalk, features, ipc, plots
+notebooks/        explore_data.ipynb (check the data), 02_eda_and_features.ipynb (plots + features)
+reports/          figures/ (8 PNGs), 3 explanation PDFs and the scripts that build them
+tests/            test_rainfall.py, test_features.py, test_ipc.py
+run_pipeline.py, clean_data.py, make_crosswalk.py, make_features.py, make_ipc.py, make_manifest.py
 ```
-Steps (each change is counted in `*_quality_report.json`):
-1. Trim and standardise names and IDs, and parse dates.
-2. Remove duplicate department-month rows. If the copies disagree, stop with an error instead of picking one.
-3. Set negative values (leftover `-9999`) to missing.
-4. Make the table complete: every department × every month. Absent months become missing rows.
-5. Leave missing values missing and mark them `is_missing = True`. No interpolation: filling a gap from the next month would use future information (leakage). Any imputation happens inside the model pipeline, fitted on training data only.
-6. Mark (but do not remove) outliers. This is a quality flag only, never a model feature, because it is computed from the whole record: values more than 5 robust z-scores (median/MAD based) from that department's usual rain for that calendar month, and more than 50 mm away. Marked with `is_outlier = True`.
+Data flows in one direction, raw → preprocessed → processed, and no step writes back to an earlier folder. See [`data/README.md`](data/README.md).
 
-Outputs in `data/processed/`:
-- `..._clean.csv`: long format, one row per department per month (main dataset)
-- `..._clean_wide.csv`: one row per month, one column per department (ready for time-series models)
-- `..._quality_report.json`: cleaning counts and summary statistics
+## 1. Rainfall extraction (`run_pipeline.py`)
+1. **Boundaries:** geoBoundaries gbOpen (CC BY 4.0). Cameroon ADM2 has 60 shapes, because Sanaga-Maritime and Ndian are each split in two. These are merged into **58 departments**, and each department is assigned the region it overlaps most.
+2. **Rainfall:** CHIRPS v3.0 monthly Africa GeoTIFFs (0.05° ≈ 5.5 km, mm/month) from `https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/tifs/`. Each file is cropped to the country (+0.1°); values are unchanged.
+3. **Aggregation:** the mean of all pixels whose centre lies inside the department. Every department has at least 9 pixels.
 
-### Results for Cameroon, 1981-01 to 2026-10
-- 58 departments × 550 months = 31,900 rows. No duplicates, no negative values, no missing values.
-- 56 values marked as outliers. Most fall in the same months across many departments (Jan 1982: 16, Dec 1990: 12, Dec 1997: 6), which means real unusual dry-season rain events, not data errors. They are kept.
-- Mean annual rainfall ranges from about 545 mm (Logone-et-Chari, far north) to about 3,430 mm (Wouri, Douala).
-- 1,099 values are exactly 0 mm. These are real dry-season months in the north.
+Notes:
+- Ocean pixels are `-9999` but not declared in the files, so the code sets this explicitly.
+- The server rate-limits downloads (HTTP 429), so the downloader retries with backoff and uses 2 parallel downloads.
+- The latest CHIRPS months can be revised; re-download them before final modelling.
+- For another country, change `--iso3` (e.g. `NGA`); outside Africa, add `--region global`.
 
-## Link to the Stage 1 target (HFID)
-```bash
-python make_crosswalk.py --iso3 CMR   # needs data/raw/hfid/HFID_hv1.csv from https://zenodo.org/records/15017473
-python make_manifest.py               # writes data/raw/MANIFEST.json (sources, dates, checksums)
-pytest -q                             # 8 data checks
-```
-HFID names departments in French with GADM spellings, while geoBoundaries uses English region names. `make_crosswalk.py` matches all 58 (55 automatically, 3 by a documented manual rule: Kadei = Kadey, Kupe-Manenguba = Koupé Manengouba, Nyong-et-So = Nyong et So'o) and adds `hfid_admin1` and `hfid_admin2` to the clean table, so rainfall joins to `ipc_phase_fews` on (`hfid_admin2`, month).
+## 2. Cleaning (`clean_data.py`, code in `rainfall/clean.py`)
+1. Standardise names and IDs, and parse dates.
+2. Stop with an error if one department-month has two different values; never silently pick one.
+3. Negative values (leftover `-9999`) become missing.
+4. Make the panel complete: every department × every month.
+5. Flag gaps with `is_missing`. Gaps are **not** interpolated, because that would use next month's rain (leakage).
+6. Flag outliers with `is_outlier`: robust z-score above 5 **and** more than 50 mm from the median for that department and calendar month. This is a quality flag only, never a model input.
 
-Rule when building rainfall features for a forecast made at month t: use only months up to t−1, and compute any "normal rainfall" baseline from years before the first label (e.g. 1981–2010).
+**Result:** 31,900 rows (58 × 550 months), no duplicates, no negative values, no missing values. 56 outliers were flagged and kept, because they are real unusual months: Jan 1982 alone accounts for 16 of them. Mean annual rainfall ranges from about 545 mm (Logone-et-Chari) to about 3,430 mm (Wouri).
 
-## Plots and features (`notebooks/02_eda_and_features.ipynb`)
-```bash
-python make_features.py   # -> data/processed/cmr_adm2_rainfall_features.csv + rainfall_features.json
-```
-The notebook regenerates the 8 figures in `reports/figures/` (code in `rainfall/plots.py`) and explains each one. A plain-language companion with every plot and every feature (with worked example values) is `reports/eda_and_features_explained.pdf` (rebuild: `python reports/build_eda_pdf.py`). A 3-page overview of the whole project is `reports/project_summary.pdf`.
+## 3. Link to HFID (`make_crosswalk.py`)
+HFID (https://zenodo.org/records/15017473, v1.1.1) uses French GADM names. All 58 departments match: 55 automatically and 3 by a manual rule (Kadei = Kadey, Kupe-Manenguba = Koupé Manengouba, Nyong-et-So = Nyong et So'o). The crosswalk adds `hfid_admin1` and `hfid_admin2` to the clean table.
 
-Features (code in `rainfall/features.py`). One row per department per forecast month t, joined to HFID on (`hfid_admin2`, `year_month`):
+## 4. Plots and features (`notebooks/02_eda_and_features.ipynb`, `make_features.py`)
+The notebook makes 8 figures in `reports/figures/` (code in `rainfall/plots.py`). Features are built in `rainfall/features.py`, with one row per department per month t:
 
 | Feature | Meaning |
 |---|---|
@@ -96,33 +100,33 @@ Features (code in `rainfall/features.py`). One row per department per forecast m
 | `rain_pct_normal_6m/12m` | 6/12-month total as % of normal |
 | `spi_3/6/12` | Standardized Precipitation Index (gamma-based, fitted on 1981–2010) |
 
-Rules: every feature uses months ≤ t−1 only (enforced by `tests/test_features.py`). Normals come from 1981–2010, before the first HFID label. Recommended starting set: `spi_3`, `spi_6`, `spi_12`, `rain_sum_6m`; the others are near-duplicates (ρ ≥ 0.95).
+Every feature uses months ≤ t−1 only (enforced by `tests/test_features.py`). Normals come from 1981–2010, before the first label. Recommended starting set: `spi_3`, `spi_6`, `spi_12`, `rain_sum_6m`; the others are near-duplicates (ρ ≥ 0.95).
 
-## IPC phases from Group 2 (`make_ipc.py`)
-```bash
-python make_ipc.py --iso3 CMR   # needs data/raw/fewsnet_ipc/ (copied from github.com/Asim-2000/rptu-csml-2026, Asim/)
-```
-Group 2's benchmark gives FEWS NET's current-situation IPC phase (1–5) per **area**. For Cameroon this means 96 areas, each one livelihood zone inside one department, with 15 rounds from 2020-02 to 2024-10 (every February, June and October). All 58 departments have 1–4 areas each. Mapping (code in `rainfall/ipc.py`):
+## 5. IPC phases from Group 2 (`make_ipc.py`, code in `rainfall/ipc.py`)
+Source: Group 2's benchmark task set (github.com/Asim-2000/rptu-csml-2026, folder `Asim/`, commit `c949fd3`). For Cameroon it gives 96 zones and 15 rounds, 2020-02 to 2024-10 (every Feb, Jun and Oct).
 
-1. **Area → department:** the area's `ADMIN2` name is matched to our department, using the same name rules as the HFID crosswalk. All 96 areas match.
-2. **Spatial check:** the share of each area that lies inside the department it names. 95/96 areas fall mostly in their named department. The exception is a 42 km² zone labelled Meme (`CM2020C3090515`), which lies mostly in our Fako because the two boundary datasets disagree; FEWS NET's label is kept.
-3. **Aggregate to department × round:**
+1. **Zone → department** by name: all 96 match.
+2. **Map check:** 95/96 zones lie mostly in their named department. The exception is a 42 km² zone labelled Meme that lies mostly in our Fako, because the two border datasets disagree; FEWS NET's label is kept.
+3. **Combine per department × round:**
 
 | Column | Meaning |
 |---|---|
-| `ipc_phase_max` | worst phase of any area in the department (main target) |
+| `ipc_phase_max` | worst phase of any zone (main target) |
 | `ipc_phase_mean` | area-weighted mean phase |
-| `ipc_share_p3plus` | share of the department's area in Phase 3+ |
+| `ipc_share_p3plus` | share of area in Phase 3+ |
 | `ipc_crisis` | 1 if `ipc_phase_max` ≥ 3 |
-| `ipc_assistance` | any area flagged "!" (aid holding the phase down) |
-| `ipc_n_areas` | number of areas classified |
+| `ipc_assistance` | any zone flagged "!" (aid holding the phase down) |
+| `ipc_n_areas` | number of zones classified |
 
-Outputs in `data/processed/`:
-- `cmr_fewsnet_area_crosswalk.csv`: area-to-department crosswalk.
-- `cmr_fewsnet_ipc_area.csv`: area-level phases, unaggregated.
-- `cmr_adm2_ipc.csv`: department level, 870 rows.
-- `cmr_adm2_rainfall_features_ipc.csv`: the monthly feature table plus the IPC columns. IPC values are filled only in the 870 round months and are empty in all other months.
+Outputs:
+- `cmr_fewsnet_area_crosswalk.csv`: zone → department.
+- `cmr_fewsnet_ipc_area.csv`: per zone, 1,440 rows.
+- `cmr_adm2_ipc.csv`: per department, 870 rows.
+- `cmr_adm2_rainfall_features_ipc.csv`: features + IPC. IPC values are filled only in the 870 round months.
 
-Check against HFID: on the 754 department-rounds both sources share, `ipc_phase_max` equals HFID's `ipc_phase_fews` 99.1% of the time. All 5 differences are departments where a minority zone is in Phase 3 and HFID records Phase 2.
+**Check:** `ipc_phase_max` matches HFID's FEWS NET phase in 99.1% of the 754 department-rounds both sources cover.
 
-Leakage: the IPC columns are **targets**. A model forecasting round t may use only phases from earlier rounds, for example the previous round's phase for a persistence baseline. Group 2's rules apply: train only on data up to 2024-12, and inputs must come before each task's `forecast_date`. Group 2's benchmark scores at FEWS NET area level (`fnid`). To submit there, give each area its department's rainfall features using `cmr_fewsnet_area_crosswalk.csv`.
+## Rules (no leakage)
+- Features use only past months; normals come from 1981–2010.
+- IPC columns are **targets**, never inputs for the same round. To forecast the next round, pair features at month t with a later round's phase.
+- Group 2's benchmark: train only on data up to 2024-12. It scores per FEWS NET zone, so give each zone its department's features through `cmr_fewsnet_area_crosswalk.csv`.
