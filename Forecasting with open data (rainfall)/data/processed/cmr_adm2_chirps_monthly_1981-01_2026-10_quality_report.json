@@ -1,0 +1,96 @@
+{
+  "rows_in": 31900,
+  "duplicates_removed": 0,
+  "negative_values_set_missing": 0,
+  "missing_unit_months_added": 0,
+  "missing_values": 0,
+  "outliers_flagged": 56,
+  "rows_out": 31900,
+  "units": 58,
+  "months": 550,
+  "period": "1981-01 to 2026-10",
+  "annual_total_mm_by_unit": {
+    "min_mean": "Logone-Et-Chari",
+    "max_mean": "Wouri",
+    "range_of_unit_means": [
+      545,
+      3429
+    ]
+  },
+  "national_monthly_climatology_mm": {
+    "1": 16.0,
+    "2": 28.9,
+    "3": 102.0,
+    "4": 159.5,
+    "5": 203.6,
+    "6": 217.2,
+    "7": 246.5,
+    "8": 279.5,
+    "9": 297.3,
+    "10": 252.0,
+    "11": 80.5,
+    "12": 19.1
+  },
+  "outlier_examples": [
+    {
+      "adm1_name": "West",
+      "adm2_name": "Mifi",
+      "date": "1991-05",
+      "rainfall_mm": 400.85
+    },
+    {
+      "adm1_name": "North-West",
+      "adm2_name": "Donga-Mantung",
+      "date": "1991-05",
+      "rainfall_mm": 400.15
+    },
+    {
+      "adm1_name": "Centre",
+      "adm2_name": "Mbam-et-Inoubou",
+      "date": "2009-05",
+      "rainfall_mm": 323.13
+    },
+    {
+      "adm1_name": "Far North",
+      "adm2_name": "Mayo-Tsanaga",
+      "date": "2023-06",
+      "rainfall_mm": 294.69
+    },
+    {
+      "adm1_name": "Centre",
+      "adm2_name": "Haute-Sanaga",
+      "date": "2009-06",
+      "rainfall_mm": 274.68
+    },
+    {
+      "adm1_name": "South",
+      "adm2_name": "Ocean",
+      "date": "1984-07",
+      "rainfall_mm": 269.87
+    },
+    {
+      "adm1_name": "Far North",
+      "adm2_name": "Mayo-Sava",
+      "date": "2023-06",
+      "rainfall_mm": 246.61
+    },
+    {
+      "adm1_name": "Far North",
+      "adm2_name": "Mayo-Sava",
+      "date": "2019-06",
+      "rainfall_mm": 189.21
+    },
+    {
+      "adm1_name": "Centre",
+      "adm2_name": "Nyong-et-Mfoumou",
+      "date": "1997-12",
+      "rainfall_mm": 161.63
+    },
+    {
+      "adm1_name": "Far North",
+      "adm2_name": "Mayo-Sava",
+      "date": "1991-05",
+      "rainfall_mm": 157.11
+    }
+  ]
+}

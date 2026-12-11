@@ -1,0 +1,59 @@
+adm2_id,adm2_name,adm1_name,hfid_admin1,hfid_admin2,match
+32672807B72380332498823,Djerem,Adamaoua,Adamaoua,Djerem,automatic
+32672807B79440248069412,Faro-et-Deo,Adamaoua,Adamaoua,Faro et Déo,automatic
+32672807B95498803014525,Mayo-Banyo,Adamaoua,Adamaoua,Mayo Banyo,automatic
+32672807B16068661668461,Mbere,Adamaoua,Adamaoua,Mbéré,automatic
+32672807B59264134581656,Vina,Adamaoua,Adamaoua,Vina,automatic
+32672807B25561230915667,Haute-Sanaga,Centre,Centre,Haute Sanaga,automatic
+32672807B3101876589222,Lekie,Centre,Centre,Lekié,automatic
+32672807B45233775776188,Mbam-et-Inoubou,Centre,Centre,Mbam et Inoubou,automatic
+32672807B95944109326060,Mbam-et-Kim,Centre,Centre,Mbam et Kim,automatic
+32672807B57773393916452,Mefou-et-Afamba,Centre,Centre,Mefou et Afamba,automatic
+32672807B65731125326388,Mefou-et-Akono,Centre,Centre,Mefou et Akono,automatic
+32672807B36529963659187,Mfoundi,Centre,Centre,Mfoundi,automatic
+32672807B27096701160694,Nyong-et-Kelle,Centre,Centre,Nyong et Kéllé,automatic
+32672807B17257894448554,Nyong-et-Mfoumou,Centre,Centre,Nyong et Mfoumou,automatic
+32672807B23369878558765,Nyong-et-So,Centre,Centre,Nyong et So'o,manual
+32672807B40314964499081,Boumba-Et-Ngoko,East,Est,Boumba et Ngoko,automatic
+32672807B24706785822934,Haut-Nyong,East,Est,Haut Nyong,automatic
+32672807B29047919086815,Kadei,East,Est,Kadey,manual
+32672807B76674513300734,Lom-Et-Djerem,East,Est,Lom et Djerem,automatic
+32672807B30054475581978,Diamare,Far North,Extrême-Nord,Diamaré,automatic
+32672807B53801841297301,Logone-Et-Chari,Far North,Extrême-Nord,Logone et Chari,automatic
+32672807B23743986432811,Mayo-Danay,Far North,Extrême-Nord,Mayo Danay,automatic
+32672807B89855431664933,Mayo-Kani,Far North,Extrême-Nord,Mayo Kani,automatic
+32672807B4790524999002,Mayo-Sava,Far North,Extrême-Nord,Mayo Sava,automatic
+32672807B48868778994443,Mayo-Tsanaga,Far North,Extrême-Nord,Mayo Tsanaga,automatic
+32672807B47378783864223,Moungo,Littoral,Littoral,Moungo,automatic
+32672807B89475673783386,Nkam,Littoral,Littoral,Nkam,automatic
+32672807B64707946298331,Sanaga-Maritime,Littoral,Littoral,Sanaga Maritime,automatic
+32672807B59545531100821,Wouri,Littoral,Littoral,Wouri,automatic
+32672807B41938793250317,Benoue,North,Nord,Bénoué,automatic
+32672807B99512491314233,Faro,North,Nord,Faro,automatic
+32672807B2656917895115,Mayo-Louti,North,Nord,Mayo Louti,automatic
+32672807B45774164265008,Mayo-Rey,North,Nord,Mayo Rey,automatic
+32672807B40523536040617,Boyo,North-West,Nord-Ouest,Boyo,automatic
+32672807B1542757875740,Bui,North-West,Nord-Ouest,Bui,automatic
+32672807B54432963078560,Donga-Mantung,North-West,Nord-Ouest,Donga Mantung,automatic
+32672807B61384913593218,Menchum,North-West,Nord-Ouest,Menchum,automatic
+32672807B13167032786609,Mezam,North-West,Nord-Ouest,Mezam,automatic
+32672807B23500574999001,Momo,North-West,Nord-Ouest,Momo,automatic
+32672807B14234433619225,Ngo-ketunjia,North-West,Nord-Ouest,Ngo Ketunjia,automatic
+32672807B39721432011370,Dja-Et-Lobo,South,Sud,Dja et Lobo,automatic
+32672807B58704883317804,Mvila,South,Sud,Mvila,automatic
+32672807B78470526928215,Ocean,South,Sud,Océan,automatic
+32672807B18543980764744,Vallee-du-Ntem,South,Sud,Vallée du Ntem,automatic
+32672807B90592144632468,Fako,South-West,Sud-Ouest,Fako,automatic
+32672807B45405319599490,Kupe-Manenguba,South-West,Sud-Ouest,Koupé Manengouba,manual
+32672807B23253489436904,Lebialem,South-West,Sud-Ouest,Lebialem,automatic
+32672807B1261524164639,Manyu,South-West,Sud-Ouest,Manyu,automatic
+32672807B73139620026087,Meme,South-West,Sud-Ouest,Meme,automatic
+32672807B48556267066765,Ndian,South-West,Sud-Ouest,Ndian,automatic
+32672807B7261733805593,Bamboutos,West,Ouest,Bamboutos,automatic
+32672807B36469761565883,Haut-Nkam,West,Ouest,Haut Nkam,automatic
+32672807B20400591725657,Hauts-Plateaux,West,Ouest,Hauts Plateaux,automatic
+32672807B81686658173178,Koung-Khi,West,Ouest,Koung Khi,automatic
+32672807B11213510980510,Menoua,West,Ouest,Menoua,automatic
+32672807B3469332008383,Mifi,West,Ouest,Mifi,automatic
+32672807B46712188555835,Nde,West,Ouest,Ndé,automatic
+32672807B7266662414716,Noun,West,Ouest,Noun,automatic

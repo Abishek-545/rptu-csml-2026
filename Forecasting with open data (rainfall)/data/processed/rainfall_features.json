@@ -1,0 +1,55 @@
+{
+  "rows": 31900,
+  "join_key": [
+    "hfid_admin2",
+    "year_month"
+  ],
+  "timing_rule": "Row for forecast month t uses rainfall from months up to t-1 only.",
+  "baseline_years": [
+    1981,
+    2010
+  ],
+  "baseline_note": "Normals and SPI gamma fits use only these years, which end before the first HFID label (2020).",
+  "features": {
+    "rain_lag1": {
+      "unit": "mm",
+      "description": "Rainfall in the month before t (t-1)."
+    },
+    "rain_sum_3m": {
+      "unit": "mm",
+      "description": "Total rainfall over the 3 months before t (t-3 .. t-1)."
+    },
+    "rain_sum_6m": {
+      "unit": "mm",
+      "description": "Total rainfall over the 6 months before t (t-6 .. t-1)."
+    },
+    "rain_sum_12m": {
+      "unit": "mm",
+      "description": "Total rainfall over the 12 months before t (t-12 .. t-1)."
+    },
+    "rain_anom_3m": {
+      "unit": "mm",
+      "description": "rain_sum_3m minus its baseline mean for the same calendar months. Negative = drier than normal."
+    },
+    "rain_pct_normal_6m": {
+      "unit": "%",
+      "description": "rain_sum_6m as % of its baseline mean for the same calendar months. 100 = normal. Empty when normal < 10 mm."
+    },
+    "rain_pct_normal_12m": {
+      "unit": "%",
+      "description": "rain_sum_12m as % of its baseline mean. 100 = normal."
+    },
+    "spi_3": {
+      "unit": "z-score",
+      "description": "Standardized Precipitation Index over the 3 months before t. < -1 = moderate drought, > 1 = wet. Unreliable in dry-season months."
+    },
+    "spi_6": {
+      "unit": "z-score",
+      "description": "Standardized Precipitation Index over the 6 months before t."
+    },
+    "spi_12": {
+      "unit": "z-score",
+      "description": "Standardized Precipitation Index over the 12 months before t."
+    }
+  }
+}

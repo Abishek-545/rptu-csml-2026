@@ -1,0 +1,8 @@
+rasterio
+geopandas
+rasterstats
+pandas
+requests
+tqdm
+scipy
+matplotlib
