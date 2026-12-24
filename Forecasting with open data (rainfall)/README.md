@@ -4,6 +4,8 @@ Monthly CHIRPS rainfall for **every FEWS NET zone in the 10 benchmark countries*
 
 The earlier Cameroon department pipeline (58 departments) is kept unchanged further down.
 
+**Model training:** [`TRAINING_GUIDE.md`](TRAINING_GUIDE.md) explains the two model-ready datasets, target, features, validation split, and Issue #2 submission.
+
 **Start here:**
 - [`reports/zone_data_reference.pdf`](reports/zone_data_reference.pdf): **the main guide**. It covers:
   - how the dataset is built, and how the rainfall is linked to the IPC zones (Group 3A's border script);
