@@ -19,6 +19,8 @@ Each version contains the same rows: 221,268 training rows (target rounds throug
 | **Tree, rainfall only** | [`train.csv.gz`](data/Model%20dataset/tree/train.csv.gz) | [`validation.csv.gz`](data/Model%20dataset/tree/validation.csv.gz) | [`all_labelled.csv.gz`](data/Model%20dataset/tree/all_labelled.csv.gz) | [`tasks.csv.gz`](data/Model%20dataset/tree/tasks.csv.gz) |
 | **Tree, rainfall + IPC history** | [`train.csv.gz`](data/Model%20dataset/tree/ipc_history/train.csv.gz) | [`validation.csv.gz`](data/Model%20dataset/tree/ipc_history/validation.csv.gz) | [`all_labelled.csv.gz`](data/Model%20dataset/tree/ipc_history/all_labelled.csv.gz) | [`tasks.csv.gz`](data/Model%20dataset/tree/ipc_history/tasks.csv.gz) |
 
+**What the three labelled files do:** Fit candidate models and try hyperparameters on `train.csv.gz` (IPC rounds through October 2022). Use `validation.csv.gz` (February 2023 to October 2024) only to score and choose among those candidates; do not fit candidates on its rows. After choosing the model and settings, fit a **new final model** on `all_labelled.csv.gz`, which combines train and validation rows. Use that final model to predict `tasks.csv.gz`. The task file has no IPC labels, so it cannot be used to fit a model or measure accuracy locally.
+
 **Target for every labelled file:** `ipc_phase`, an integer phase. It is absent from each `tasks.csv.gz` because those outcomes are hidden for benchmarking. Observed training phases are 1–4; no phase 5 appears, but the submission still requires a probability for phase 5.
 
 ### Exact model input columns
