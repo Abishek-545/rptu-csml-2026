@@ -6,15 +6,15 @@ The model-ready files below are gzip-compressed CSVs. Read them with `pandas.rea
 
 ## 1. Linear and neural network models dataset
 
-Folder: [`data/model_ready/linear_neural/`](data/model_ready/linear_neural/)
+Folder: [`data/Model dataset/linear_neural/`](data/Model%20dataset/linear_neural/)
 
 | File | Use |
 | --- | --- |
-| [`train.csv.gz`](data/model_ready/linear_neural/train.csv.gz) | Fit candidate linear or neural models. |
-| [`validation.csv.gz`](data/model_ready/linear_neural/validation.csv.gz) | Select and tune models on later, unseen IPC rounds. |
-| [`all_labelled.csv.gz`](data/model_ready/linear_neural/all_labelled.csv.gz) | Refit the selected model after tuning, before producing benchmark forecasts. |
-| [`tasks.csv.gz`](data/model_ready/linear_neural/tasks.csv.gz) | Produce predictions for every benchmark task; has no target column. |
-| [`preprocessor_fitted_through_2022.joblib`](data/model_ready/linear_neural/preprocessor_fitted_through_2022.joblib) | Saved imputer, scaler, and encoder for reproducing the transformations. |
+| [`train.csv.gz`](data/Model%20dataset/linear_neural/train.csv.gz) | Fit candidate linear or neural models. |
+| [`validation.csv.gz`](data/Model%20dataset/linear_neural/validation.csv.gz) | Select and tune models on later, unseen IPC rounds. |
+| [`all_labelled.csv.gz`](data/Model%20dataset/linear_neural/all_labelled.csv.gz) | Refit the selected model after tuning, before producing benchmark forecasts. |
+| [`tasks.csv.gz`](data/Model%20dataset/linear_neural/tasks.csv.gz) | Produce predictions for every benchmark task; has no target column. |
+| [`preprocessor_fitted_through_2022.joblib`](data/Model%20dataset/linear_neural/preprocessor_fitted_through_2022.joblib) | Saved imputer, scaler, and encoder for reproducing the transformations. |
 
 **Target for labelled files:** `ipc_phase`, the observed FEWS NET phase. Treat it as a 5-class classification target, even though phase 5 does not occur in the available training labels. The model input columns are:
 
@@ -28,15 +28,15 @@ Missing numeric values were filled using training-period medians before scaling.
 
 ## 2. Tree model dataset
 
-Folder: [`data/model_ready/tree/`](data/model_ready/tree/)
+Folder: [`data/Model dataset/tree/`](data/Model%20dataset/tree/)
 
 | File | Use |
 | --- | --- |
-| [`train.csv.gz`](data/model_ready/tree/train.csv.gz) | Fit candidate tree or boosted-tree models. |
-| [`validation.csv.gz`](data/model_ready/tree/validation.csv.gz) | Select and tune models on later IPC rounds. |
-| [`all_labelled.csv.gz`](data/model_ready/tree/all_labelled.csv.gz) | Refit the selected model after tuning. |
-| [`tasks.csv.gz`](data/model_ready/tree/tasks.csv.gz) | Produce predictions for every benchmark task; has no target column. |
-| [`preprocessor_fitted_through_2022.joblib`](data/model_ready/tree/preprocessor_fitted_through_2022.joblib) | Saved imputer and encoder. |
+| [`train.csv.gz`](data/Model%20dataset/tree/train.csv.gz) | Fit candidate tree or boosted-tree models. |
+| [`validation.csv.gz`](data/Model%20dataset/tree/validation.csv.gz) | Select and tune models on later IPC rounds. |
+| [`all_labelled.csv.gz`](data/Model%20dataset/tree/all_labelled.csv.gz) | Refit the selected model after tuning. |
+| [`tasks.csv.gz`](data/Model%20dataset/tree/tasks.csv.gz) | Produce predictions for every benchmark task; has no target column. |
+| [`preprocessor_fitted_through_2022.joblib`](data/Model%20dataset/tree/preprocessor_fitted_through_2022.joblib) | Saved imputer and encoder. |
 
 **Target:** the same `ipc_phase`. **Model inputs:** exactly the 25 columns listed in Section 1. Their names are identical, but here the numeric rainfall and lead values are **imputed but not scaled**. The country and area-type columns are one-hot encoded. The two missing-value flags show where imputation occurred. Use this folder consistently for training, validation, and task prediction.
 
@@ -46,7 +46,7 @@ In both folders, `forecast_date`, `fnid`, `target_month`, raw `lead_months`, raw
 
 ## 3. What Issue #2 requires and how to use `tasks.csv`
 
-[Benchmark Issue #2](https://github.com/MLGlobalHealth/rptu-csml-2026/issues/2) and the [benchmark README](https://github.com/Asim-2000/rptu-csml-2026/blob/main/Asim/README.md) define the task. Forecast every row of the benchmark `task_set/tasks.csv`: 10 countries, about 3,832 current FEWS NET areas, four target rounds (October 2025, February/June/October 2026), and 1–4 month lead times. **`tasks.csv` is the unlabelled test/task list, not a labelled test set.** Its hidden true phases are used by the benchmark organisers to score submissions. The prepared `data/model_ready/<model family>/tasks.csv.gz` already joins rainfall features to every task row; use the corresponding family's task file as model input.
+[Benchmark Issue #2](https://github.com/MLGlobalHealth/rptu-csml-2026/issues/2) and the [benchmark README](https://github.com/Asim-2000/rptu-csml-2026/blob/main/Asim/README.md) define the task. Forecast every row of the benchmark `task_set/tasks.csv`: 10 countries, about 3,832 current FEWS NET areas, four target rounds (October 2025, February/June/October 2026), and 1–4 month lead times. **`tasks.csv` is the unlabelled test/task list, not a labelled test set.** Its hidden true phases are used by the benchmark organisers to score submissions. The prepared `data/Model dataset/<model family>/tasks.csv.gz` already joins rainfall features to every task row; use the corresponding family's task file as model input.
 
 Use a chronological split. Fit/tune using information about periods no later than **31 December 2024**. For each task, inputs may only use information available before its `forecast_date`; the rainfall features here end with the preceding month. Never tune on the 2025–2026 task outcomes. Evaluate candidates on the supplied 2023–2024 validation rounds, then train the chosen model on `all_labelled.csv.gz` and predict the matching `tasks.csv.gz`. If doing additional cross-validation, split by **target month/round**, not by random row: four lead rows can share one target label, and random splitting would leak that label across folds. Refit preprocessing within any new fold; the saved preprocessor was fitted through 2022 for the supplied split.
 
