@@ -51,16 +51,19 @@ def _spi(x: pd.Series, end_month: pd.Series, base: pd.Series, unit: pd.Series) -
     return out
 
 
-def build_features(clean: pd.DataFrame, baseline=BASELINE) -> pd.DataFrame:
-    """clean: the cleaned long table (one row per department per month).
-    Returns one row per department per forecast month t with the FEATURES columns."""
-    keep = [c for c in ["iso3", "adm1_name", "adm2_id", "adm2_name", "hfid_admin1", "hfid_admin2"] if c in clean.columns]
+def build_features(clean: pd.DataFrame, baseline=BASELINE, unit_col: str = "adm2_id", keep: list | None = None) -> pd.DataFrame:
+    """clean: the cleaned long table (one row per unit per month; unit = department or FEWS NET zone).
+    Returns one row per unit per forecast month t with the FEATURES columns.
+    keep: id columns copied to the output (default: the department columns)."""
+    if keep is None:
+        keep = ["iso3", "adm1_name", "adm2_id", "adm2_name", "hfid_admin1", "hfid_admin2"]
+    keep = [c for c in keep if c in clean.columns]
     d = clean[keep + ["date", "rainfall_mm"]].copy()
     d["date"] = pd.to_datetime(d["date"])
-    d = d.sort_values(["adm2_id", "date"]).reset_index(drop=True)
+    d = d.sort_values([unit_col, "date"]).reset_index(drop=True)
     d["end_month"] = d["date"].dt.month
     base = d["date"].dt.year.between(*baseline)
-    g = d.groupby("adm2_id")["rainfall_mm"]
+    g = d.groupby(unit_col)["rainfall_mm"]
 
     # Quantities for the window ENDING at month s (inclusive). Shifted to t = s + 1 at the end.
     w = pd.DataFrame(index=d.index)
@@ -68,19 +71,19 @@ def build_features(clean: pd.DataFrame, baseline=BASELINE) -> pd.DataFrame:
     for k in SCALES:
         w[f"rain_sum_{k}m"] = g.transform(lambda s, k=k: s.rolling(k, min_periods=k).sum())
 
-    def normal(col):  # baseline mean per department and calendar end-month
-        clim = w.loc[base, col].groupby([d.loc[base, "adm2_id"], d.loc[base, "end_month"]]).mean()
-        return pd.MultiIndex.from_frame(d[["adm2_id", "end_month"]]).map(clim).to_numpy()
+    def normal(col):  # baseline mean per unit and calendar end-month
+        clim = w.loc[base, col].groupby([d.loc[base, unit_col], d.loc[base, "end_month"]]).mean()
+        return pd.MultiIndex.from_frame(d[[unit_col, "end_month"]]).map(clim).to_numpy()
 
     w["rain_anom_3m"] = w["rain_sum_3m"] - normal("rain_sum_3m")
     for k in (6, 12):
         n = normal(f"rain_sum_{k}m")
         w[f"rain_pct_normal_{k}m"] = np.where(n >= 10, w[f"rain_sum_{k}m"] / n * 100, np.nan)
     for k in SCALES:
-        w[f"spi_{k}"] = _spi(w[f"rain_sum_{k}m"], d["end_month"], base, d["adm2_id"])
+        w[f"spi_{k}"] = _spi(w[f"rain_sum_{k}m"], d["end_month"], base, d[unit_col])
 
     # Shift by one month within each department: the row for forecast month t gets month t-1's window.
-    feats = w.groupby(d["adm2_id"]).shift(1)
+    feats = w.groupby(d[unit_col]).shift(1)
     out = d[keep].copy()
     out.insert(len(keep), "year_month", d["date"].dt.strftime("%Y-%m"))
     out = pd.concat([out, feats[list(FEATURES)].round(3)], axis=1)

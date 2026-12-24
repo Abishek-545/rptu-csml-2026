@@ -1,0 +1,21 @@
+{'country_code': 'AF', 'zones': 509, 'months': 550, 'rows': 279950, 'missing_values': 0, 'zones_all_touched': 3, 'min_pixels': 1, 'median_pixels': 26, 'mean_monthly_mm': np.float32(28.6), 'max_mm': np.float32(975.39)}
+{'country_code': 'CM', 'zones': 96, 'months': 550, 'rows': 52800, 'missing_values': 0, 'zones_all_touched': 1, 'min_pixels': 1, 'median_pixels': 89, 'mean_monthly_mm': np.float32(164.0), 'max_mm': np.float32(1285.13)}
+{'country_code': 'ET', 'zones': 1141, 'months': 550, 'rows': 627550, 'missing_values': 0, 'zones_all_touched': 153, 'min_pixels': 1, 'median_pixels': 18, 'mean_monthly_mm': np.float32(102.9), 'max_mm': np.float32(1553.84)}
+{'country_code': 'GT', 'zones': 353, 'months': 550, 'rows': 194150, 'missing_values': 0, 'zones_all_touched': 21, 'min_pixels': 1, 'median_pixels': 5, 'mean_monthly_mm': np.float32(164.6), 'max_mm': np.float32(1652.46)}
+{'country_code': 'HT', 'zones': 174, 'months': 550, 'rows': 95700, 'missing_values': 0, 'zones_all_touched': 7, 'min_pixels': 1, 'median_pixels': 4, 'mean_monthly_mm': np.float32(130.3), 'max_mm': np.float32(1522.51)}
+{'country_code': 'KE', 'zones': 640, 'months': 550, 'rows': 352000, 'missing_values': 0, 'zones_all_touched': 21, 'min_pixels': 1, 'median_pixels': 12, 'mean_monthly_mm': np.float32(81.1), 'max_mm': np.float32(1353.49)}
+{'country_code': 'MZ', 'zones': 233, 'months': 550, 'rows': 128150, 'missing_values': 0, 'zones_all_touched': 1, 'min_pixels': 3, 'median_pixels': 87, 'mean_monthly_mm': np.float32(90.9), 'max_mm': np.float32(1020.59)}
+{'country_code': 'NG', 'zones': 284, 'months': 550, 'rows': 156200, 'missing_values': 0, 'zones_all_touched': 0, 'min_pixels': 2, 'median_pixels': 41, 'mean_monthly_mm': np.float32(88.6), 'max_mm': np.float32(926.22)}
+{'country_code': 'SO', 'zones': 199, 'months': 550, 'rows': 109450, 'missing_values': 0, 'zones_all_touched': 4, 'min_pixels': 1, 'median_pixels': 64, 'mean_monthly_mm': np.float32(32.0), 'max_mm': np.float32(619.35)}
+{'country_code': 'ZW', 'zones': 203, 'months': 550, 'rows': 111650, 'missing_values': 0, 'zones_all_touched': 3, 'min_pixels': 1, 'median_pixels': 37, 'mean_monthly_mm': np.float32(64.8), 'max_mm': np.float32(850.92)}
+country_code  zones  months   rows  missing_values  zones_all_touched  min_pixels  median_pixels  mean_monthly_mm      max_mm
+          AF    509     550 279950               0                  3           1             26        28.600000  975.390015
+          CM     96     550  52800               0                  1           1             89       164.000000 1285.130005
+          ET   1141     550 627550               0                153           1             18       102.900002 1553.839966
+          GT    353     550 194150               0                 21           1              5       164.600006 1652.459961
+          HT    174     550  95700               0                  7           1              4       130.300003 1522.510010
+          KE    640     550 352000               0                 21           1             12        81.099998 1353.489990
+          MZ    233     550 128150               0                  1           3             87        90.900002 1020.590027
+          NG    284     550 156200               0                  0           2             41        88.599998  926.219971
+          SO    199     550 109450               0                  4           1             64        32.000000  619.349976
+          ZW    203     550 111650               0                  3           1             37        64.800003  850.919983

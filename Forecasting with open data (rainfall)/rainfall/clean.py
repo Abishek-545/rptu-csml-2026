@@ -11,8 +11,14 @@ def _normalise_name(s: pd.Series) -> pd.Series:
              .map(lambda x: unicodedata.normalize("NFC", x) if isinstance(x, str) else x))
 
 
-def clean(df: pd.DataFrame, unit_col: str = "adm2_id"):
-    """Return (clean_df, report_dict). Never silently drops data: every change is counted in the report."""
+def clean(df: pd.DataFrame, unit_col: str = "adm2_id", name_col: str | None = None, lead: list | None = None):
+    """Return (clean_df, report_dict). Never silently drops data: every change is counted in the report.
+
+    unit_col: one row per unit per month (adm2_id for departments, fnid for FEWS NET zones).
+    name_col: the unit's readable name (default: unit_col with _id -> _name).
+    lead: id/name columns to keep at the front, in order (default: iso3, adm1_name, unit_col, name_col).
+    Unit-level extras such as n_pixels are kept when listed in lead."""
+    name_col = name_col or unit_col.replace("_id", "_name")
     rep = {"rows_in": len(df)}
     df = df.copy()
 
@@ -64,9 +70,13 @@ def clean(df: pd.DataFrame, unit_col: str = "adm2_id"):
 
     full["rainfall_mm"] = full["rainfall_mm"].round(2)
     full["date"] = full["date"].dt.strftime("%Y-%m")
-    lead = [c for c in ["iso3", "adm1_name", unit_col, unit_col.replace("_id", "_name")] if c in full.columns]
+    if lead is None:
+        lead = [c for c in ["iso3", "adm1_name", unit_col, name_col] if c in full.columns]
+        order = lead[:2] + [name_col, "date"]
+    else:
+        order = lead[:lead.index(unit_col) + 1] + ["date"]
     full = full[lead + ["date", "year", "month", "rainfall_mm", "is_missing", "is_outlier"]]
-    full = full.sort_values(lead[:2] + [unit_col.replace("_id", "_name"), "date"]).reset_index(drop=True)
+    full = full.sort_values(order).reset_index(drop=True)
 
     rep.update(rows_out=len(full), units=int(full[unit_col].nunique()), months=len(all_months),
                period=f"{all_months[0]:%Y-%m} to {all_months[-1]:%Y-%m}")

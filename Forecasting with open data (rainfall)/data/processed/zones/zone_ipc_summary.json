@@ -1,0 +1,188 @@
+{
+  "AF": {
+    "rows": 279950,
+    "zones": 509,
+    "rows_with_ipc": 8653,
+    "zones_with_ipc": 509,
+    "rounds": 17,
+    "first_round": "2018-02",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 102,
+      "2": 5798,
+      "3": 2720,
+      "4": 33
+    },
+    "share_crisis": 0.318,
+    "share_assistance": 0.027,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "CM": {
+    "rows": 52800,
+    "zones": 96,
+    "rows_with_ipc": 1440,
+    "zones_with_ipc": 96,
+    "rounds": 15,
+    "first_round": "2020-02",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 967,
+      "2": 184,
+      "3": 289
+    },
+    "share_crisis": 0.201,
+    "share_assistance": 0.0,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "ET": {
+    "rows": 627550,
+    "zones": 1141,
+    "rows_with_ipc": 29248,
+    "zones_with_ipc": 1141,
+    "rounds": 46,
+    "first_round": "2011-04",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 16147,
+      "2": 7452,
+      "3": 4551,
+      "4": 1098
+    },
+    "share_crisis": 0.193,
+    "share_assistance": 0.071,
+    "rows_matched_by_name": 24684,
+    "ipc_rows_missing_features": 0
+  },
+  "GT": {
+    "rows": 194150,
+    "zones": 353,
+    "rows_with_ipc": 5648,
+    "zones_with_ipc": 353,
+    "rounds": 16,
+    "first_round": "2019-10",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 1149,
+      "2": 3073,
+      "3": 1426
+    },
+    "share_crisis": 0.252,
+    "share_assistance": 0.064,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "HT": {
+    "rows": 95700,
+    "zones": 174,
+    "rows_with_ipc": 3306,
+    "zones_with_ipc": 174,
+    "rounds": 19,
+    "first_round": "2018-12",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 130,
+      "2": 1359,
+      "3": 1810,
+      "4": 7
+    },
+    "share_crisis": 0.55,
+    "share_assistance": 0.009,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "KE": {
+    "rows": 352000,
+    "zones": 640,
+    "rows_with_ipc": 16640,
+    "zones_with_ipc": 640,
+    "rounds": 26,
+    "first_round": "2016-06",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 7724,
+      "2": 5483,
+      "3": 3308,
+      "4": 125
+    },
+    "share_crisis": 0.206,
+    "share_assistance": 0.042,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "MZ": {
+    "rows": 128150,
+    "zones": 233,
+    "rows_with_ipc": 2563,
+    "zones_with_ipc": 233,
+    "rounds": 11,
+    "first_round": "2021-06",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 911,
+      "2": 1364,
+      "3": 288
+    },
+    "share_crisis": 0.112,
+    "share_assistance": 0.048,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "NG": {
+    "rows": 156200,
+    "zones": 284,
+    "rows_with_ipc": 3124,
+    "zones_with_ipc": 284,
+    "rounds": 11,
+    "first_round": "2021-06",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 503,
+      "2": 1748,
+      "3": 809,
+      "4": 64
+    },
+    "share_crisis": 0.279,
+    "share_assistance": 0.001,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "SO": {
+    "rows": 109450,
+    "zones": 199,
+    "rows_with_ipc": 4975,
+    "zones_with_ipc": 199,
+    "rounds": 25,
+    "first_round": "2016-10",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 614,
+      "2": 2499,
+      "3": 1596,
+      "4": 266
+    },
+    "share_crisis": 0.374,
+    "share_assistance": 0.159,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  },
+  "ZW": {
+    "rows": 111650,
+    "zones": 203,
+    "rows_with_ipc": 2436,
+    "zones_with_ipc": 203,
+    "rounds": 12,
+    "first_round": "2021-02",
+    "last_round": "2024-10",
+    "phase_counts": {
+      "1": 357,
+      "2": 1384,
+      "3": 695
+    },
+    "share_crisis": 0.285,
+    "share_assistance": 0.024,
+    "rows_matched_by_name": 0,
+    "ipc_rows_missing_features": 0
+  }
+}

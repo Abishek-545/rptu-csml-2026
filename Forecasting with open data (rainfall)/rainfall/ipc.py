@@ -80,3 +80,23 @@ def department_phases(area: pd.DataFrame) -> pd.DataFrame:
     d["ipc_crisis"] = (d["ipc_phase_max"] >= 3).astype(int)
     d[["ipc_phase_mean", "ipc_share_p3plus"]] = d[["ipc_phase_mean", "ipc_share_p3plus"]].round(3)
     return d.rename(columns={"target_month": "year_month"})
+
+
+IPC_COLS = ["ipc_phase", "ipc_crisis", "ipc_assistance", "ipc_link", "ipc_fnid_original"]
+
+
+def zone_phases(truth: pd.DataFrame) -> pd.DataFrame:
+    """Group 2's truth_train.csv -> one row per CURRENT task zone (fnid) and IPC round (year_month).
+
+    Keeps only rows linked to a current zone (fnid_current filled): 'same_fnid' (same code) or
+    'matched_by_name' (older Ethiopian district linked by its name; kept, flagged in ipc_link).
+    'not_linked' rows (old borders that cannot be matched to today's zones) are left out."""
+    t = truth[truth.fnid_current.notna()]
+    out = pd.DataFrame({
+        "fnid": t.fnid_current, "year_month": t.target_month,
+        "ipc_phase": t.phase.astype(int), "ipc_crisis": (t.phase >= 3).astype(int),
+        "ipc_assistance": t.assistance.astype(bool), "ipc_link": t.link, "ipc_fnid_original": t.fnid,
+    })
+    if out.duplicated(["fnid", "year_month"]).any():
+        raise ValueError("more than one IPC phase for the same zone and round")
+    return out.sort_values(["fnid", "year_month"]).reset_index(drop=True)

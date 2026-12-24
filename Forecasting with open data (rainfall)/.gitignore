@@ -1,7 +1,14 @@
+# Python environment (rebuild with: pip install -r requirements.txt) and caches
 .venv/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
 *.part
+# the course repo ignores *.csv; our data tables are needed, so allow them in this folder
 !*.csv
+
+# exact zone borders are 118 MB (over GitHub's 100 MB limit); rebuild with: python make_zones.py
+data/processed/zones/zones.geojson
+# FEWS NET boundary packages: keep the .zip files (FEWS NET only serves the latest package), skip the unzipped copies
+data/raw/fewsnet_packages/*/
