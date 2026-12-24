@@ -1,0 +1,54 @@
+{
+  "source": "data/processed/zones/zone_ipc_phases.csv",
+  "rule": "Only IPC rounds strictly before each forecast_date month; no post-2024 labels",
+  "extra_model_columns": [
+    "numeric__ipc_last_phase",
+    "numeric__ipc_age_months",
+    "numeric__ipc_mean_last_3",
+    "numeric__ipc_delta_last_two",
+    "numeric__ipc_history_missing",
+    "numeric__ipc_two_reports_missing"
+  ],
+  "linear_neural": "Training-period median imputation and standard scaling for four numeric history features; flags stay 0/1",
+  "tree": "Training-period median imputation for four numeric history features; no scaling",
+  "train_fitted_statistics": {
+    "ipc_last_phase": {
+      "median": 2.0,
+      "mean": 1.8253385035341758,
+      "scale": 0.758459641649881,
+      "observed_train_rows": 201949
+    },
+    "ipc_age_months": {
+      "median": 2.0,
+      "mean": 2.379241462841441,
+      "scale": 1.0732528268178214,
+      "observed_train_rows": 201949
+    },
+    "ipc_mean_last_3": {
+      "median": 2.0,
+      "mean": 1.807629209826997,
+      "scale": 0.6786824506836169,
+      "observed_train_rows": 201949
+    },
+    "ipc_delta_last_two": {
+      "median": 0.0,
+      "mean": 0.016730842236563806,
+      "scale": 0.5040468513957199,
+      "observed_train_rows": 187508
+    }
+  },
+  "rows": {
+    "linear_neural": {
+      "train": 221268,
+      "validation": 90864,
+      "all_labelled": 312132,
+      "tasks": 61312
+    },
+    "tree": {
+      "train": 221268,
+      "validation": 90864,
+      "all_labelled": 312132,
+      "tasks": 61312
+    }
+  }
+}

@@ -25,6 +25,7 @@ Folder: [`data/Model dataset/linear_neural/`](data/Model%20dataset/linear_neural
 - **One-hot area type:** `categories__unit_type_fsc_admin`, `categories__unit_type_fsc_admin_lhz`.
 
 Missing numeric values were filled using training-period medians before scaling. The raw `country_code` and `unit_type` columns remain for checking rows, but pass their one-hot columns to the model. The saved files are already transformed; do not scale or encode them again.
+**Version with IPC history:** [`data/Model dataset/linear_neural/ipc_history/`](data/Model%20dataset/linear_neural/ipc_history/) has the same `train.csv.gz`, `validation.csv.gz`, `all_labelled.csv.gz`, and `tasks.csv.gz` names and row split, with six additional model inputs listed below. The four numeric history values are filled from training-period medians and standardized; the two flags remain 0/1. This version keeps all 25 rainfall, lead, and area inputs above.
 
 ## 2. Tree model dataset
 
@@ -39,10 +40,22 @@ Folder: [`data/Model dataset/tree/`](data/Model%20dataset/tree/)
 | [`preprocessor_fitted_through_2022.joblib`](data/Model%20dataset/tree/preprocessor_fitted_through_2022.joblib) | Saved imputer and encoder. |
 
 **Target:** the same `ipc_phase`. **Model inputs:** exactly the 25 columns listed in Section 1. Their names are identical, but here the numeric rainfall and lead values are **imputed but not scaled**. The country and area-type columns are one-hot encoded. The two missing-value flags show where imputation occurred. Use this folder consistently for training, validation, and task prediction.
+**Version with IPC history:** [`data/Model dataset/tree/ipc_history/`](data/Model%20dataset/tree/ipc_history/) has the same four file names and row split, with the six additional model inputs below. Its four numeric history values are median-filled but **not scaled**; the two flags are 0/1. It also keeps the original 25 inputs.
+
+### Six additional inputs in both IPC-history versions
+
+- `numeric__ipc_last_phase`: the latest observed phase from a **strictly earlier** IPC reporting month for this zone.
+- `numeric__ipc_age_months`: months between that report and the forecast month; this tells the model how stale the phase is.
+- `numeric__ipc_mean_last_3`: mean of up to the three latest earlier observed phases (one or two if that is all the zone has).
+- `numeric__ipc_delta_last_two`: latest earlier phase minus the phase before it; a positive value means deterioration.
+- `numeric__ipc_history_missing`: 1 if there was no earlier phase, otherwise 0.
+- `numeric__ipc_two_reports_missing`: 1 if fewer than two earlier phases existed, otherwise 0.
+
+For example, a forecast dated 2024-10-01 cannot use an October 2024 phase; it can use a June 2024 phase. The code uses the team's harmonized zone IPC table, which ends in October 2024, and never reads the current target's label or hidden benchmark truth. Thus the task rows use only older, sometimes stale IPC history; `ipc_age_months` records how old it is. The [builder script](data/Model%20dataset/build_ipc_history_variants.py) and [manifest](data/Model%20dataset/ipc_history_manifest.json) record the rule and fitted statistics. Compare this version against the rainfall-only version on the **same chronological validation rows**. Train and predict using the matching version's files; do not mix versions.
 
 ### Which columns are not model inputs?
 
-In both folders, `forecast_date`, `fnid`, `target_month`, raw `lead_months`, raw `country_code`, and raw `unit_type` identify or describe a row. Keep these for matching predictions back to tasks; the encoded/scaled versions above are the model inputs. `ipc_phase` is the target and must never be passed as an input. Do not use any other IPC or future-phase information as a feature.
+In all four dataset versions, `forecast_date`, `fnid`, `target_month`, raw `lead_months`, raw `country_code`, and raw `unit_type` identify or describe a row. Keep these for matching predictions back to tasks; the encoded/scaled versions above are the model inputs. `ipc_phase` is the target and must never be passed as an input. Do not use any other IPC or future-phase information as a feature.
 
 ## 3. What Issue #2 requires and how to use `tasks.csv`
 
