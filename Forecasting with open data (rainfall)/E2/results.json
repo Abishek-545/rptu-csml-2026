@@ -1,0 +1,190 @@
+{
+  "version": "E2",
+  "features": [
+    "numeric__rain_lag1",
+    "numeric__rain_sum_3m",
+    "numeric__rain_sum_6m",
+    "numeric__rain_sum_12m",
+    "numeric__rain_anom_3m",
+    "numeric__rain_pct_normal_6m",
+    "numeric__rain_pct_normal_12m",
+    "numeric__spi_3",
+    "numeric__spi_6",
+    "numeric__spi_12",
+    "numeric__lead_months",
+    "numeric__missingindicator_rain_pct_normal_6m",
+    "numeric__missingindicator_spi_3",
+    "categories__country_code_AF",
+    "categories__country_code_CM",
+    "categories__country_code_ET",
+    "categories__country_code_GT",
+    "categories__country_code_HT",
+    "categories__country_code_KE",
+    "categories__country_code_MZ",
+    "categories__country_code_NG",
+    "categories__country_code_SO",
+    "categories__country_code_ZW",
+    "categories__unit_type_fsc_admin",
+    "categories__unit_type_fsc_admin_lhz",
+    "numeric__ipc_last_phase",
+    "numeric__ipc_age_months",
+    "numeric__ipc_mean_last_3",
+    "numeric__ipc_delta_last_two",
+    "numeric__ipc_history_missing",
+    "numeric__ipc_two_reports_missing"
+  ],
+  "target": "ipc_phase",
+  "inner_split": "train rounds before 2021-02 vs 2021-02 through 2022-10",
+  "validation": "2023-02 through 2024-10",
+  "selection_metric": "RPS, lower is better",
+  "candidates": [
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 8
+      },
+      "inner_time_validation": {
+        "rps": 0.061774900750575505,
+        "log_score": 0.7612770712168989,
+        "brier_crisis_3plus": 0.1373705432835982,
+        "accuracy": 0.6700890776321923,
+        "macro_precision": 0.5990826287980242,
+        "macro_recall": 0.5673782217245106,
+        "macro_f1": 0.575999885918802
+      }
+    },
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": 18,
+        "min_samples_leaf": 5
+      },
+      "inner_time_validation": {
+        "rps": 0.06289406599579309,
+        "log_score": 0.7860799214869164,
+        "brier_crisis_3plus": 0.14056219638168915,
+        "accuracy": 0.6688979232482262,
+        "macro_precision": 0.6093206213498437,
+        "macro_recall": 0.5452361156545955,
+        "macro_f1": 0.5531312660074007
+      }
+    },
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": 24,
+        "min_samples_leaf": 3
+      },
+      "inner_time_validation": {
+        "rps": 0.06432447727418156,
+        "log_score": 0.8095562218621223,
+        "brier_crisis_3plus": 0.1446521874491117,
+        "accuracy": 0.6649748821792947,
+        "macro_precision": 0.6152932256776557,
+        "macro_recall": 0.5301228185177012,
+        "macro_f1": 0.533734892011055
+      }
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "inner_time_validation": {
+        "rps": 0.06279533376434478,
+        "log_score": 0.8136830859337262,
+        "brier_crisis_3plus": 0.13796461814590744,
+        "accuracy": 0.681754622196903,
+        "macro_precision": 0.6414603548096818,
+        "macro_recall": 0.5287359631803962,
+        "macro_f1": 0.5207539907374494
+      }
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "inner_time_validation": {
+        "rps": 0.06585028236213086,
+        "log_score": 0.8648118636772679,
+        "brier_crisis_3plus": 0.1491364884976579,
+        "accuracy": 0.656649748821793,
+        "macro_precision": 0.6155151707884209,
+        "macro_recall": 0.5150592591249752,
+        "macro_f1": 0.5109440751068549
+      }
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9
+      },
+      "inner_time_validation": {
+        "rps": 0.06677458303203529,
+        "log_score": 0.8883168401190613,
+        "brier_crisis_3plus": 0.15062131640688659,
+        "accuracy": 0.65605417162981,
+        "macro_precision": 0.607333859237275,
+        "macro_recall": 0.5150869243270171,
+        "macro_f1": 0.5101430172668769
+      }
+    }
+  ],
+  "selected_per_model": {
+    "random_forest": {
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 8
+      },
+      "validation": {
+        "rps": 0.04889873921718514,
+        "log_score": 0.6336587647971449,
+        "brier_crisis_3plus": 0.1158338530835882,
+        "accuracy": 0.7359680401479134,
+        "macro_precision": 0.6308457492976498,
+        "macro_recall": 0.6896801080139063,
+        "macro_f1": 0.6432196392533143
+      }
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "validation": {
+        "rps": 0.043845658692768616,
+        "log_score": 0.5680205739723532,
+        "brier_crisis_3plus": 0.1072903629559111,
+        "accuracy": 0.7713395844338792,
+        "macro_precision": 0.6877680063627324,
+        "macro_recall": 0.6945195224428518,
+        "macro_f1": 0.6868097518084005
+      }
+    }
+  },
+  "overall_winner": "xgboost",
+  "task_rows": 61312,
+  "macro_metrics_note": "Macro precision, recall and F1 average observed IPC classes 1-4; phase 5 has no validation support.",
+  "global_phase_frequency_baseline_validation": {
+    "rps": 0.1155660283509476,
+    "log_score": 1.2032407257416131,
+    "brier_crisis_3plus": 0.22348643977460633,
+    "accuracy": 0.29336150730762456,
+    "macro_precision": 0.07334037682690614,
+    "macro_recall": 0.25,
+    "macro_f1": 0.11341048332198775
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "version": "E1",
+  "features": [
+    "numeric__rain_lag1",
+    "numeric__rain_sum_3m",
+    "numeric__rain_sum_6m",
+    "numeric__rain_sum_12m",
+    "numeric__rain_anom_3m",
+    "numeric__rain_pct_normal_6m",
+    "numeric__rain_pct_normal_12m",
+    "numeric__spi_3",
+    "numeric__spi_6",
+    "numeric__spi_12",
+    "numeric__lead_months",
+    "numeric__missingindicator_rain_pct_normal_6m",
+    "numeric__missingindicator_spi_3",
+    "categories__country_code_AF",
+    "categories__country_code_CM",
+    "categories__country_code_ET",
+    "categories__country_code_GT",
+    "categories__country_code_HT",
+    "categories__country_code_KE",
+    "categories__country_code_MZ",
+    "categories__country_code_NG",
+    "categories__country_code_SO",
+    "categories__country_code_ZW",
+    "categories__unit_type_fsc_admin",
+    "categories__unit_type_fsc_admin_lhz"
+  ],
+  "target": "ipc_phase",
+  "inner_split": "train rounds before 2021-02 vs 2021-02 through 2022-10",
+  "validation": "2023-02 through 2024-10",
+  "selection_metric": "RPS, lower is better",
+  "candidates": [
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 8
+      },
+      "inner_time_validation": {
+        "rps": 0.08845864956300017,
+        "log_score": 1.0206616385549685,
+        "brier_crisis_3plus": 0.18016292563471367,
+        "accuracy": 0.545237971930188,
+        "macro_precision": 0.4733755386898002,
+        "macro_recall": 0.469336692716823,
+        "macro_f1": 0.4667065037031681
+      }
+    },
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": 18,
+        "min_samples_leaf": 5
+      },
+      "inner_time_validation": {
+        "rps": 0.08892146450686021,
+        "log_score": 1.0577778666999378,
+        "brier_crisis_3plus": 0.1838704095470456,
+        "accuracy": 0.5518022683722617,
+        "macro_precision": 0.49387913464786604,
+        "macro_recall": 0.44710657205920756,
+        "macro_f1": 0.4464623978795731
+      }
+    },
+    {
+      "model": "random_forest",
+      "params": {
+        "max_depth": 24,
+        "min_samples_leaf": 3
+      },
+      "inner_time_validation": {
+        "rps": 0.09074746281521037,
+        "log_score": 1.0891480036351708,
+        "brier_crisis_3plus": 0.18978394748799746,
+        "accuracy": 0.5472707027810866,
+        "macro_precision": 0.4994383478116753,
+        "macro_recall": 0.43005956844394655,
+        "macro_f1": 0.42161743148390285
+      }
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "inner_time_validation": {
+        "rps": 0.09537160921590326,
+        "log_score": 1.1221204502414401,
+        "brier_crisis_3plus": 0.20048912756249868,
+        "accuracy": 0.5337019006680822,
+        "macro_precision": 0.5823959565635598,
+        "macro_recall": 0.40556768655998265,
+        "macro_f1": 0.3674521039889414
+      }
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "inner_time_validation": {
+        "rps": 0.09502279327687178,
+        "log_score": 1.1460968075501565,
+        "brier_crisis_3plus": 0.20044379521581,
+        "accuracy": 0.5418457714019369,
+        "macro_precision": 0.5432825388531929,
+        "macro_recall": 0.41391344284343257,
+        "macro_f1": 0.3841720226478054
+      }
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9
+      },
+      "inner_time_validation": {
+        "rps": 0.09538757461258125,
+        "log_score": 1.1628142611319312,
+        "brier_crisis_3plus": 0.20122919381247617,
+        "accuracy": 0.5385700968460303,
+        "macro_precision": 0.5239878964866688,
+        "macro_recall": 0.4123126070548889,
+        "macro_f1": 0.3856993838385325
+      }
+    }
+  ],
+  "selected_per_model": {
+    "random_forest": {
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 8
+      },
+      "validation": {
+        "rps": 0.07975924825870748,
+        "log_score": 0.904015472722513,
+        "brier_crisis_3plus": 0.17326338871388883,
+        "accuracy": 0.5791182426483535,
+        "macro_precision": 0.49796913195171344,
+        "macro_recall": 0.556978908685557,
+        "macro_f1": 0.5093244999769602
+      }
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "validation": {
+        "rps": 0.07846075523545538,
+        "log_score": 0.8890980616127405,
+        "brier_crisis_3plus": 0.17886179187934007,
+        "accuracy": 0.5828711040676176,
+        "macro_precision": 0.5488397106326321,
+        "macro_recall": 0.4423438465546312,
+        "macro_f1": 0.43007398124903146
+      }
+    }
+  },
+  "overall_winner": "xgboost",
+  "task_rows": 61312,
+  "macro_metrics_note": "Macro precision, recall and F1 average observed IPC classes 1-4; phase 5 has no validation support.",
+  "global_phase_frequency_baseline_validation": {
+    "rps": 0.1155660283509476,
+    "log_score": 1.2032407257416131,
+    "brier_crisis_3plus": 0.22348643977460633,
+    "accuracy": 0.29336150730762456,
+    "macro_precision": 0.07334037682690614,
+    "macro_recall": 0.25,
+    "macro_f1": 0.11341048332198775
+  }
+}

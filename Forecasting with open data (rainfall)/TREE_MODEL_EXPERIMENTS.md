@@ -1,0 +1,12 @@
+# Tree model experiments
+
+[E1](E1/README.md) uses rainfall-only tree features (25 inputs). [E2](E2/README.md) uses rainfall plus historical IPC tree features (31 inputs). Both use the same zone rows, chronological splits, Random Forest and XGBoost search settings, and scoring.
+
+| Experiment | Best model | Validation RPS | Validation accuracy | Validation macro F1 (phases 1-4) |
+| --- | --- | ---: | ---: | ---: |
+| E1 | xgboost | 0.0785 | 0.5829 | 0.4301 |
+| E2 | xgboost | 0.0438 | 0.7713 | 0.6868 |
+
+RPS is Group 2's main ranking metric; lower is better. Accuracy, precision, recall and F1 are supporting classification metrics. Group 2's hidden test phases are unavailable, so these are **2023-2024 validation scores**, not official benchmark scores. Both candidate `forecasts.csv` files passed Group 2's submission validator on the current 61,312-row `tasks.csv`. Select only one model for the official team submission.
+
+To reproduce: install [`tree_requirements.txt`](tree_requirements.txt) with `pip install -r tree_requirements.txt`, then run `python train_tree_models.py` from this folder. The script writes E1 and E2 results.

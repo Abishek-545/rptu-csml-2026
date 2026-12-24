@@ -1,0 +1,5 @@
+team: 3C-rainfall
+data_sources: CHIRPS rainfall and historical FEWS NET current situations
+method: xgboost with chronological tuning
+uses_fewsnet_projections: no
+notes: Model trained only on labels through October 2024; phase 5 probability floored at 0.001 and probabilities renormalized.
