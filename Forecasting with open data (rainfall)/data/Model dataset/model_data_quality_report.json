@@ -1,0 +1,251 @@
+{
+  "benchmark_task_keys": 61312,
+  "benchmark_source": "https://github.com/Asim-2000/rptu-csml-2026/blob/main/Asim/tasks.csv",
+  "benchmark_match": "All four model task tables match every current benchmark row on forecast_date, fnid, target_month, lead_months, and country_code",
+  "versions": {
+    "linear_neural_rainfall_only": {
+      "train": {
+        "rows": 221268,
+        "columns": 32,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 221268,
+        "target_min": "2011-04",
+        "target_max": "2022-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "validation": {
+        "rows": 90864,
+        "columns": 32,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 90864,
+        "target_min": "2023-02",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "all_labelled": {
+        "rows": 312132,
+        "columns": 32,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 312132,
+        "target_min": "2011-04",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tasks": {
+        "rows": 61312,
+        "columns": 31,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 61312,
+        "target_min": "2025-10",
+        "target_max": "2026-10",
+        "labels": []
+      }
+    },
+    "tree_rainfall_only": {
+      "train": {
+        "rows": 221268,
+        "columns": 32,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 221268,
+        "target_min": "2011-04",
+        "target_max": "2022-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "validation": {
+        "rows": 90864,
+        "columns": 32,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 90864,
+        "target_min": "2023-02",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "all_labelled": {
+        "rows": 312132,
+        "columns": 32,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 312132,
+        "target_min": "2011-04",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tasks": {
+        "rows": 61312,
+        "columns": 31,
+        "model_features": 25,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 61312,
+        "target_min": "2025-10",
+        "target_max": "2026-10",
+        "labels": []
+      }
+    },
+    "linear_neural_ipc_history": {
+      "train": {
+        "rows": 221268,
+        "columns": 38,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 221268,
+        "target_min": "2011-04",
+        "target_max": "2022-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "validation": {
+        "rows": 90864,
+        "columns": 38,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 90864,
+        "target_min": "2023-02",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "all_labelled": {
+        "rows": 312132,
+        "columns": 38,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 312132,
+        "target_min": "2011-04",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tasks": {
+        "rows": 61312,
+        "columns": 37,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 61312,
+        "target_min": "2025-10",
+        "target_max": "2026-10",
+        "labels": []
+      }
+    },
+    "tree_ipc_history": {
+      "train": {
+        "rows": 221268,
+        "columns": 38,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 221268,
+        "target_min": "2011-04",
+        "target_max": "2022-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "validation": {
+        "rows": 90864,
+        "columns": 38,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 90864,
+        "target_min": "2023-02",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "all_labelled": {
+        "rows": 312132,
+        "columns": 38,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 312132,
+        "target_min": "2011-04",
+        "target_max": "2024-10",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "tasks": {
+        "rows": 61312,
+        "columns": 37,
+        "model_features": 31,
+        "missing_cells": 0,
+        "nonfinite_model_features": 0,
+        "unique_keys": 61312,
+        "target_min": "2025-10",
+        "target_max": "2026-10",
+        "labels": []
+      }
+    }
+  }
+}

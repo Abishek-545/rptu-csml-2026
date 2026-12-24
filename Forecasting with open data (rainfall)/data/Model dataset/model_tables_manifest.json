@@ -17,5 +17,5 @@
       "tasks": 61312
     }
   ],
-  "note": "Both preprocessors fitted on early training rounds only. Refit on all pre-2025 labels after model selection."
+  "note": "Both preprocessors were fitted on early training rounds only. The supplied all_labelled and tasks files use that same transformation. If preprocessing is refitted after model selection, regenerate both files with the new transform."
 }
