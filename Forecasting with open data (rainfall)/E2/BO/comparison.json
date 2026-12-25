@@ -1,0 +1,11 @@
+{
+  "initial_rps": 0.043845658692768616,
+  "bo_rps": 0.04389729838011938,
+  "bo_minus_initial_rps": 5.163968735076574e-05,
+  "bootstrap_95_percent_ci_bo_minus_initial": [
+    -6.376205556062678e-05,
+    0.0001407573681289821
+  ],
+  "bootstrap_units": "zone and target round; 300 resamples",
+  "note": "Validation-only comparison; official hidden-test scores unavailable."
+}

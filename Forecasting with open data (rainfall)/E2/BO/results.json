@@ -1,0 +1,43 @@
+{
+  "method": "Optuna TPE (Bayesian-style sequential optimization)",
+  "trials": 24,
+  "folds": [
+    {
+      "train_through": "2019-10",
+      "validate_from": "2020-02",
+      "validate_through": "2021-10"
+    },
+    {
+      "train_through": "2021-10",
+      "validate_from": "2022-02",
+      "validate_through": "2022-10"
+    }
+  ],
+  "best_params": {
+    "n_estimators": 180,
+    "max_depth": 5,
+    "learning_rate": 0.03669585291425039,
+    "min_child_weight": 2.1387566828842366,
+    "subsample": 0.7289245759420593,
+    "colsample_bytree": 0.8016462301866768,
+    "reg_lambda": 15.334374212296748,
+    "gamma": 0.16630908487074825
+  },
+  "mean_inner_rps": 0.06057635241236128,
+  "fold_rps": [
+    0.0639593507446996,
+    0.05719335408002295
+  ],
+  "held_out_validation": {
+    "rps": 0.04389729838011938,
+    "log_score": 0.568330596701697,
+    "brier_crisis_3plus": 0.10724951146917362,
+    "accuracy": 0.7661560133826378,
+    "macro_precision": 0.6834791609699592,
+    "macro_recall": 0.6803303984471937,
+    "macro_f1": 0.6770194414853868
+  },
+  "feature_count": 31,
+  "final_label_rows": 312132,
+  "task_rows": 61312
+}

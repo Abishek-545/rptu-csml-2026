@@ -10,3 +10,7 @@
 RPS is Group 2's main ranking metric; lower is better. Accuracy, precision, recall and F1 are supporting classification metrics. Group 2's hidden test phases are unavailable, so these are **2023-2024 validation scores**, not official benchmark scores. Both candidate `forecasts.csv` files passed Group 2's submission validator on the current 61,312-row `tasks.csv`. Select only one model for the official team submission.
 
 To reproduce: install [`tree_requirements.txt`](tree_requirements.txt) with `pip install -r tree_requirements.txt`, then run `python train_tree_models.py` from this folder. The script writes E1 and E2 results.
+
+## E2 Bayesian optimization
+
+The [E2 BO follow-up](E2/BO/README.md) ran 24 Optuna TPE trials on two expanding time folds. It produced another fully refitted model and validated 61,312 task forecasts. Its held-out RPS was 0.04390, just above the initial E2 XGBoost result of 0.04385, so the initial E2 model remains the current choice on Group 2's main metric. The difference was not clear in a zone-round bootstrap interval.
