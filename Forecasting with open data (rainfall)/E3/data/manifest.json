@@ -1,0 +1,34 @@
+{
+  "feature_count": 38,
+  "new_features": [
+    "numeric__ipc_last_phase_stale",
+    "numeric__ipc_age_months_stale",
+    "numeric__ipc_mean_last_3_stale",
+    "numeric__ipc_delta_last_two_stale",
+    "numeric__ipc_same_season_phase",
+    "numeric__rain_anom_since_ipc_mean",
+    "numeric__ipc_history_missing_stale",
+    "numeric__ipc_two_reports_missing_stale",
+    "numeric__ipc_same_season_missing",
+    "numeric__forecast_month_sin",
+    "numeric__forecast_month_cos",
+    "numeric__target_month_sin",
+    "numeric__target_month_cos"
+  ],
+  "historical_ipc_rule": "train and validation use only phases at least 8 months old at forecast date; tasks use all available prior phases, which are naturally 8-23 months old",
+  "rainfall_rule": "CHIRPS monthly anomaly after latest allowed IPC phase and before forecast date, averaged over intervening months",
+  "imputation_medians_from_train": {
+    "numeric__ipc_last_phase_stale": 2.0,
+    "numeric__ipc_age_months_stale": 9.0,
+    "numeric__ipc_mean_last_3_stale": 2.0,
+    "numeric__ipc_delta_last_two_stale": 0.0,
+    "numeric__ipc_same_season_phase": 2.0,
+    "numeric__rain_anom_since_ipc_mean": 0.60167129629629
+  },
+  "rows": {
+    "train": 221268,
+    "validation": 90864,
+    "all_labelled": 312132,
+    "tasks": 61312
+  }
+}

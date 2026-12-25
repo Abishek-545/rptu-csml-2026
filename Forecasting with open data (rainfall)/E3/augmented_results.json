@@ -1,0 +1,62 @@
+{
+  "method": "recent plus stale feature augmentation",
+  "selection": "inner stale RPS",
+  "trials": [
+    {
+      "params": {
+        "n_estimators": 240,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "inner_stale_validation": {
+        "rps": 0.07777763600195964,
+        "log_score": 0.963344617959612,
+        "brier_crisis_3plus": 0.17362489523398325,
+        "accuracy": 0.6162152364182506,
+        "macro_precision": 0.6840119468820975,
+        "macro_recall": 0.47212918009776167,
+        "macro_f1": 0.4549936977521975
+      }
+    },
+    {
+      "params": {
+        "n_estimators": 180,
+        "max_depth": 5,
+        "learning_rate": 0.0367,
+        "min_child_weight": 2.14,
+        "subsample": 0.73,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 15.33,
+        "gamma": 0.17
+      },
+      "inner_stale_validation": {
+        "rps": 0.07790389724968595,
+        "log_score": 0.9698924779971594,
+        "brier_crisis_3plus": 0.173990195459938,
+        "accuracy": 0.6176135480863846,
+        "macro_precision": 0.4818747703924984,
+        "macro_recall": 0.46981830800434704,
+        "macro_f1": 0.44962365198578624
+      }
+    }
+  ],
+  "chosen_params": {
+    "n_estimators": 240,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "stale_validation": {
+    "rps": 0.050493744701538584,
+    "log_score": 0.6404175972651684,
+    "brier_crisis_3plus": 0.12355799474550462,
+    "accuracy": 0.7253807888712801,
+    "macro_precision": 0.6501648517671098,
+    "macro_recall": 0.6399383290120633,
+    "macro_f1": 0.6429898315175411
+  },
+  "feature_count": 31
+}

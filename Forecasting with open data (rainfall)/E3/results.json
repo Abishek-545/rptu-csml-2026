@@ -1,0 +1,397 @@
+{
+  "experiment": "E3 stale-aware feature/model study",
+  "selection_metric": "validation RPS, lower is better",
+  "inner_split": "train rounds before 2021-02 vs 2021-02 to 2022-10",
+  "validation_period": "2023-02 to 2024-10",
+  "results": {
+    "xgboost_stale_only": {
+      "kind": "xgboost",
+      "features": [
+        "numeric__rain_lag1",
+        "numeric__rain_sum_3m",
+        "numeric__rain_sum_6m",
+        "numeric__rain_sum_12m",
+        "numeric__rain_anom_3m",
+        "numeric__rain_pct_normal_6m",
+        "numeric__rain_pct_normal_12m",
+        "numeric__spi_3",
+        "numeric__spi_6",
+        "numeric__spi_12",
+        "numeric__lead_months",
+        "numeric__missingindicator_rain_pct_normal_6m",
+        "numeric__missingindicator_spi_3",
+        "categories__country_code_AF",
+        "categories__country_code_CM",
+        "categories__country_code_ET",
+        "categories__country_code_GT",
+        "categories__country_code_HT",
+        "categories__country_code_KE",
+        "categories__country_code_MZ",
+        "categories__country_code_NG",
+        "categories__country_code_SO",
+        "categories__country_code_ZW",
+        "categories__unit_type_fsc_admin",
+        "categories__unit_type_fsc_admin_lhz",
+        "numeric__ipc_last_phase_stale",
+        "numeric__ipc_age_months_stale",
+        "numeric__ipc_mean_last_3_stale",
+        "numeric__ipc_delta_last_two_stale",
+        "numeric__ipc_history_missing_stale",
+        "numeric__ipc_two_reports_missing_stale"
+      ],
+      "trials": [
+        {
+          "params": {
+            "n_estimators": 240,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8
+          },
+          "inner_time_validation": {
+            "rps": 0.08339209497654501,
+            "log_score": 1.0262303847919574,
+            "brier_crisis_3plus": 0.1809789919299473,
+            "accuracy": 0.5808560774768243,
+            "macro_precision": 0.6578274609566521,
+            "macro_recall": 0.44286999985451564,
+            "macro_f1": 0.41571798940845694
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 180,
+            "max_depth": 5,
+            "learning_rate": 0.0367,
+            "min_child_weight": 2.14,
+            "subsample": 0.73,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 15.33,
+            "gamma": 0.17
+          },
+          "inner_time_validation": {
+            "rps": 0.08308354849038725,
+            "log_score": 1.020777795981307,
+            "brier_crisis_3plus": 0.1788832738590534,
+            "accuracy": 0.5794189238179087,
+            "macro_precision": 0.4591355946448092,
+            "macro_recall": 0.44208868116873207,
+            "macro_f1": 0.41593633063338187
+          }
+        }
+      ],
+      "chosen_params": {
+        "n_estimators": 180,
+        "max_depth": 5,
+        "learning_rate": 0.0367,
+        "min_child_weight": 2.14,
+        "subsample": 0.73,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 15.33,
+        "gamma": 0.17
+      },
+      "validation": {
+        "rps": 0.05247171876673576,
+        "log_score": 0.6631700654273625,
+        "brier_crisis_3plus": 0.12739393500179017,
+        "accuracy": 0.7175669131889417,
+        "macro_precision": 0.6375929848361834,
+        "macro_recall": 0.597840701942891,
+        "macro_f1": 0.6087329288502545
+      }
+    },
+    "xgboost_full": {
+      "kind": "xgboost",
+      "features": [
+        "numeric__rain_lag1",
+        "numeric__rain_sum_3m",
+        "numeric__rain_sum_6m",
+        "numeric__rain_sum_12m",
+        "numeric__rain_anom_3m",
+        "numeric__rain_pct_normal_6m",
+        "numeric__rain_pct_normal_12m",
+        "numeric__spi_3",
+        "numeric__spi_6",
+        "numeric__spi_12",
+        "numeric__lead_months",
+        "numeric__missingindicator_rain_pct_normal_6m",
+        "numeric__missingindicator_spi_3",
+        "categories__country_code_AF",
+        "categories__country_code_CM",
+        "categories__country_code_ET",
+        "categories__country_code_GT",
+        "categories__country_code_HT",
+        "categories__country_code_KE",
+        "categories__country_code_MZ",
+        "categories__country_code_NG",
+        "categories__country_code_SO",
+        "categories__country_code_ZW",
+        "categories__unit_type_fsc_admin",
+        "categories__unit_type_fsc_admin_lhz",
+        "numeric__ipc_last_phase_stale",
+        "numeric__ipc_age_months_stale",
+        "numeric__ipc_mean_last_3_stale",
+        "numeric__ipc_delta_last_two_stale",
+        "numeric__ipc_same_season_phase",
+        "numeric__rain_anom_since_ipc_mean",
+        "numeric__ipc_history_missing_stale",
+        "numeric__ipc_two_reports_missing_stale",
+        "numeric__ipc_same_season_missing",
+        "numeric__forecast_month_sin",
+        "numeric__forecast_month_cos",
+        "numeric__target_month_sin",
+        "numeric__target_month_cos"
+      ],
+      "trials": [
+        {
+          "params": {
+            "n_estimators": 240,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8
+          },
+          "inner_time_validation": {
+            "rps": 0.0828887692221301,
+            "log_score": 1.0198833562572218,
+            "brier_crisis_3plus": 0.1790248421005269,
+            "accuracy": 0.5838469107669998,
+            "macro_precision": 0.7094630972841784,
+            "macro_recall": 0.44590558924223533,
+            "macro_f1": 0.4198484243609489
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 180,
+            "max_depth": 5,
+            "learning_rate": 0.0367,
+            "min_child_weight": 2.14,
+            "subsample": 0.73,
+            "colsample_bytree": 0.8,
+            "reg_lambda": 15.33,
+            "gamma": 0.17
+          },
+          "inner_time_validation": {
+            "rps": 0.082163332403418,
+            "log_score": 1.0159120724873167,
+            "brier_crisis_3plus": 0.1763501191895012,
+            "accuracy": 0.588171319074007,
+            "macro_precision": 0.4635467699975367,
+            "macro_recall": 0.44930681410813667,
+            "macro_f1": 0.42607286670178374
+          }
+        }
+      ],
+      "chosen_params": {
+        "n_estimators": 180,
+        "max_depth": 5,
+        "learning_rate": 0.0367,
+        "min_child_weight": 2.14,
+        "subsample": 0.73,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 15.33,
+        "gamma": 0.17
+      },
+      "validation": {
+        "rps": 0.051175503217826074,
+        "log_score": 0.6491385561281302,
+        "brier_crisis_3plus": 0.1253513569911799,
+        "accuracy": 0.7214628455714034,
+        "macro_precision": 0.6428099204340519,
+        "macro_recall": 0.6062145652832245,
+        "macro_f1": 0.616750442736837
+      }
+    },
+    "lightgbm_full": {
+      "kind": "lightgbm",
+      "features": [
+        "numeric__rain_lag1",
+        "numeric__rain_sum_3m",
+        "numeric__rain_sum_6m",
+        "numeric__rain_sum_12m",
+        "numeric__rain_anom_3m",
+        "numeric__rain_pct_normal_6m",
+        "numeric__rain_pct_normal_12m",
+        "numeric__spi_3",
+        "numeric__spi_6",
+        "numeric__spi_12",
+        "numeric__lead_months",
+        "numeric__missingindicator_rain_pct_normal_6m",
+        "numeric__missingindicator_spi_3",
+        "categories__country_code_AF",
+        "categories__country_code_CM",
+        "categories__country_code_ET",
+        "categories__country_code_GT",
+        "categories__country_code_HT",
+        "categories__country_code_KE",
+        "categories__country_code_MZ",
+        "categories__country_code_NG",
+        "categories__country_code_SO",
+        "categories__country_code_ZW",
+        "categories__unit_type_fsc_admin",
+        "categories__unit_type_fsc_admin_lhz",
+        "numeric__ipc_last_phase_stale",
+        "numeric__ipc_age_months_stale",
+        "numeric__ipc_mean_last_3_stale",
+        "numeric__ipc_delta_last_two_stale",
+        "numeric__ipc_same_season_phase",
+        "numeric__rain_anom_since_ipc_mean",
+        "numeric__ipc_history_missing_stale",
+        "numeric__ipc_two_reports_missing_stale",
+        "numeric__ipc_same_season_missing",
+        "numeric__forecast_month_sin",
+        "numeric__forecast_month_cos",
+        "numeric__target_month_sin",
+        "numeric__target_month_cos"
+      ],
+      "trials": [
+        {
+          "params": {
+            "n_estimators": 250,
+            "learning_rate": 0.05,
+            "num_leaves": 15,
+            "min_child_samples": 60,
+            "colsample_bytree": 0.8,
+            "subsample": 0.8,
+            "subsample_freq": 1
+          },
+          "inner_time_validation": {
+            "rps": 0.08343338764110586,
+            "log_score": 1.059304260812172,
+            "brier_crisis_3plus": 0.180458809036828,
+            "accuracy": 0.5868118493966544,
+            "macro_precision": 0.4546116563475596,
+            "macro_recall": 0.44936263482780536,
+            "macro_f1": 0.42872560314238917
+          }
+        },
+        {
+          "params": {
+            "n_estimators": 400,
+            "learning_rate": 0.03,
+            "num_leaves": 31,
+            "min_child_samples": 100,
+            "colsample_bytree": 0.8,
+            "subsample": 0.8,
+            "subsample_freq": 1
+          },
+          "inner_time_validation": {
+            "rps": 0.08466403589927503,
+            "log_score": 1.0881339589042909,
+            "brier_crisis_3plus": 0.18400753184179577,
+            "accuracy": 0.5831477549329328,
+            "macro_precision": 0.47381961046110044,
+            "macro_recall": 0.44722137525086497,
+            "macro_f1": 0.42807811479375585
+          }
+        }
+      ],
+      "chosen_params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 60,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "validation": {
+        "rps": 0.05309773208708464,
+        "log_score": 0.6628837618668563,
+        "brier_crisis_3plus": 0.12925449160949115,
+        "accuracy": 0.7130656805775665,
+        "macro_precision": 0.6146142945496885,
+        "macro_recall": 0.6063230257745238,
+        "macro_f1": 0.6075232800997676
+      }
+    },
+    "random_forest_full": {
+      "kind": "random_forest",
+      "features": [
+        "numeric__rain_lag1",
+        "numeric__rain_sum_3m",
+        "numeric__rain_sum_6m",
+        "numeric__rain_sum_12m",
+        "numeric__rain_anom_3m",
+        "numeric__rain_pct_normal_6m",
+        "numeric__rain_pct_normal_12m",
+        "numeric__spi_3",
+        "numeric__spi_6",
+        "numeric__spi_12",
+        "numeric__lead_months",
+        "numeric__missingindicator_rain_pct_normal_6m",
+        "numeric__missingindicator_spi_3",
+        "categories__country_code_AF",
+        "categories__country_code_CM",
+        "categories__country_code_ET",
+        "categories__country_code_GT",
+        "categories__country_code_HT",
+        "categories__country_code_KE",
+        "categories__country_code_MZ",
+        "categories__country_code_NG",
+        "categories__country_code_SO",
+        "categories__country_code_ZW",
+        "categories__unit_type_fsc_admin",
+        "categories__unit_type_fsc_admin_lhz",
+        "numeric__ipc_last_phase_stale",
+        "numeric__ipc_age_months_stale",
+        "numeric__ipc_mean_last_3_stale",
+        "numeric__ipc_delta_last_two_stale",
+        "numeric__ipc_same_season_phase",
+        "numeric__rain_anom_since_ipc_mean",
+        "numeric__ipc_history_missing_stale",
+        "numeric__ipc_two_reports_missing_stale",
+        "numeric__ipc_same_season_missing",
+        "numeric__forecast_month_sin",
+        "numeric__forecast_month_cos",
+        "numeric__target_month_sin",
+        "numeric__target_month_cos"
+      ],
+      "trials": [
+        {
+          "params": {
+            "max_depth": 12,
+            "min_samples_leaf": 8
+          },
+          "inner_time_validation": {
+            "rps": 0.07456127055469534,
+            "log_score": 0.9067771395773223,
+            "brier_crisis_3plus": 0.15934211519057717,
+            "accuracy": 0.6042389559272878,
+            "macro_precision": 0.5049523817145526,
+            "macro_recall": 0.48487454068382,
+            "macro_f1": 0.47588422912980394
+          }
+        }
+      ],
+      "chosen_params": {
+        "max_depth": 12,
+        "min_samples_leaf": 8
+      },
+      "validation": {
+        "rps": 0.05660182979356783,
+        "log_score": 0.7067646514336511,
+        "brier_crisis_3plus": 0.13638635274345023,
+        "accuracy": 0.7089276281035394,
+        "macro_precision": 0.6076943178922325,
+        "macro_recall": 0.6607887412862267,
+        "macro_f1": 0.61795409166158
+      }
+    },
+    "e2_stale_inference": {
+      "validation": {
+        "rps": 0.049842467054167276,
+        "log_score": 0.6304215876698285,
+        "brier_crisis_3plus": 0.12317959682418483,
+        "accuracy": 0.7284293009332629,
+        "macro_precision": 0.6533424796850434,
+        "macro_recall": 0.6728589269703149,
+        "macro_f1": 0.6544518918844134
+      }
+    }
+  },
+  "winner": "xgboost_full",
+  "final_fit_rows": 312132,
+  "task_rows": 61312
+}

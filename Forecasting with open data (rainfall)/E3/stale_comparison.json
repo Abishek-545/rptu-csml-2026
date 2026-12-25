@@ -1,0 +1,11 @@
+{
+  "e2_stale_rps": 0.049842467054167276,
+  "e3_full_rps": 0.051175503217826074,
+  "e3_augmented_rps": 0.050493744701538584,
+  "e3_full_minus_e2_stale_rps": 0.0013330361636587976,
+  "bootstrap_95_percent_ci": [
+    0.0008506784134154767,
+    0.001783177680193415
+  ],
+  "bootstrap_units": "zone and target round; 300 resamples"
+}

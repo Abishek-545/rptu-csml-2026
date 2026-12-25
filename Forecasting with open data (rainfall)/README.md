@@ -4,6 +4,8 @@ Monthly CHIRPS rainfall for **every FEWS NET zone in the 10 benchmark countries*
 
 The earlier Cameroon department pipeline (58 departments) is kept unchanged further down.
 
+**E3 stale-history experiment:** [`E3/README.md`](E3/README.md) checks task-time IPC age, adds targeted features, and compares more tree models.
+
 **Tree experiments:** [`TREE_MODEL_EXPERIMENTS.md`](TREE_MODEL_EXPERIMENTS.md) compares E1 (rainfall only) and E2 (rainfall plus past IPC), with saved models and validated candidate forecasts.
 
 **Model training:** [`TRAINING_GUIDE.md`](TRAINING_GUIDE.md) ([PDF](TRAINING_GUIDE.pdf)) explains the four model-ready versions, target, exact features, validation split, and Issue #2 submission.
