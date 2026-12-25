@@ -14,7 +14,3 @@ To reproduce: install [`tree_requirements.txt`](tree_requirements.txt) with `pip
 ## E2 Bayesian optimization
 
 The [E2 BO follow-up](E2/BO/README.md) ran 24 Optuna TPE trials on two expanding time folds. It produced another fully refitted model and validated 61,312 task forecasts. Its held-out RPS was 0.04390, just above the initial E2 XGBoost result of 0.04385, so the initial E2 model remains the current choice on Group 2's main metric. The difference was not clear in a zone-round bootstrap interval.
-
-## E3 stale-history check
-
-[E3](E3/README.md) addresses the mismatch between recent IPC in normal validation (median age 3 months) and task-time IPC (8-23 months old). All 61,312 task rows have past IPC features; none are blank. E3 adds seasonality and rainfall-since-last-IPC features and tests XGBoost, LightGBM, Random Forest and mixed-history training. Its best new-feature model did **not** beat the original E2 model on the same stale-history validation rows (0.05118 vs 0.04984 RPS). Keep E2 as the current preferred model.

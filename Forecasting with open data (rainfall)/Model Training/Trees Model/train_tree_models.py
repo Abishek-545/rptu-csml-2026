@@ -5,7 +5,8 @@ from sklearn.metrics import accuracy_score,precision_recall_fscore_support,log_l
 from xgboost import XGBClassifier
 
 ROOT=Path(__file__).resolve().parent
-DATA=ROOT/'data'/'Model dataset'/'tree'
+PROJECT=ROOT.parents[1]
+DATA=PROJECT/'data'/'Model dataset'/'tree'
 EPS=0.001
 
 def probs(model,x):

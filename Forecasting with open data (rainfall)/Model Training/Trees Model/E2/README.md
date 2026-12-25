@@ -1,6 +1,6 @@
 # E2: tree rainfall plus past IPC
 
-This experiment uses the [model-ready tree rainfall plus past IPC data](../data/Model%20dataset/tree/ipc_history/) with `ipc_phase` as target. Training uses target rounds through 2022-10. Candidate settings were compared on the training-only 2021-02 to 2022-10 time holdout; the selected settings were then fitted on all train rows and evaluated once on the 2023-02 to 2024-10 validation rows.
+This experiment uses the [model-ready tree rainfall plus past IPC data](../../../data/Model%20dataset/tree/ipc_history/) with `ipc_phase` as target. Training uses target rounds through 2022-10. Candidate settings were compared on the training-only 2021-02 to 2022-10 time holdout; the selected settings were then fitted on all train rows and evaluated once on the 2023-02 to 2024-10 validation rows.
 
 | Validation metric | Random Forest | XGBoost |
 | --- | ---: | ---: |

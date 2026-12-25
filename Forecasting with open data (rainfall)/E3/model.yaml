@@ -1,5 +1,0 @@
-team: 3C-rainfall
-data_sources: CHIRPS rainfall and historical FEWS NET current situations
-method: xgboost_full with task-like stale IPC history
-uses_fewsnet_projections: no
-notes: Historical IPC inputs for training/validation were masked to at least 8 months before forecast; phase 5 probability floored at 0.001 and probabilities renormalized.

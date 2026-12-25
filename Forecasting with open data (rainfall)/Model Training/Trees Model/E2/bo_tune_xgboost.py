@@ -3,10 +3,11 @@ from pathlib import Path
 import json,sys,joblib
 import numpy as np,pandas as pd,optuna
 from xgboost import XGBClassifier
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
+TREES=Path(__file__).resolve().parents[1]
+PROJECT=TREES.parents[1]
+sys.path.insert(0,str(TREES))
 from train_tree_models import metrics,probs_xgb
-DATA=ROOT/'data'/'Model dataset'/'tree'/'ipc_history'
+DATA=PROJECT/'data'/'Model dataset'/'tree'/'ipc_history'
 OUT=Path(__file__).resolve().parent/'BO';OUT.mkdir(exist_ok=True)
 train=pd.read_csv(DATA/'train.csv.gz');valid=pd.read_csv(DATA/'validation.csv.gz')
 features=[c for c in train if c.startswith(('numeric__','categories__'))]
